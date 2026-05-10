@@ -1,0 +1,9 @@
+dependencies {
+    compileOnly libs.scala3.library
+    compileOnly libs.bundles.cats
+
+    def slp = libs.scalablecatsforce.get()
+    runtimeOnly(group: slp.module.group, name: slp.module.name, version: slp.versionConstraint.requiredVersion, classifier: 'with-library') {
+        transitive = false
+    }
+}
